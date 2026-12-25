@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover">
+<meta name="theme-color" content="#eee8dc"><meta name="description" content="आठवणींच्या वाटेवर — मराठी युरोप प्रवासवर्णन">
+<title>आठवणींच्या वाटेवर… | मराठी प्रवासपुस्तक</title>
+<style>
+:root{--paper:#fffdf8;--ink:#40372f;--muted:#827665;--gold:#b79563;--olive:#788064}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at top,#fffdf8 0,#eee8dc 72%,#e6dfd2 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari","Nirmala UI",sans-serif}
+body{min-height:100dvh;overflow-x:hidden}.top{padding:10px 12px 0;text-align:center}.top h1{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:clamp(17px,2.4vw,25px);font-weight:600;margin:0}.top p{font-size:12px;color:var(--muted);margin:2px 0 0}
+.stage{width:100%;height:calc(100dvh - 84px);min-height:420px;display:flex;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;padding:7px 8px 10px;touch-action:pan-x pan-y}
+#bookShell{width:min(96vw,1200px);height:min(78vh,850px);min-height:360px;display:flex;align-items:center;justify-content:center;transform-origin:center center;will-change:transform}
+#book{width:100%;height:100%;margin:auto}#book .page{background:var(--paper);color:var(--ink);overflow:hidden;border:1px solid #e8dfd1}
+#book .page-content{height:100%;width:100%;padding:7.5% 8.5% 7%;display:flex;flex-direction:column;position:relative;background:var(--paper)}
+#book .page img{max-width:100%;height:auto}.cover-page{padding:0!important}.cover-page img{display:block;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
+.eyebrow{font-size:clamp(9px,1vw,13px);letter-spacing:.04em;color:var(--olive);font-weight:700;margin-bottom:3%}.chapter-title{font-size:clamp(22px,3vw,39px);line-height:1.35;margin:0 0 2%;font-weight:750;color:#594535}.subtitle{font-size:clamp(13px,1.5vw,19px);color:var(--muted);line-height:1.5;margin:0 0 4%}.goldline{height:2px;background:var(--gold);width:100%;margin:1% 0 4%}.body-text{font-size:clamp(14px,1.55vw,20px);line-height:1.85;overflow:hidden;flex:1}.body-text p{margin:0 0 1.15em;text-align:justify;text-indent:1.2em}.page-number{position:absolute;bottom:3.2%;left:0;right:0;text-align:center;font-family:Georgia,serif;color:#988c7c;font-size:12px}.toc-title{font-size:clamp(28px,3.4vw,43px);margin:2% 0 4%;color:#594535}.toc-list{display:flex;flex-direction:column;gap:0;flex:1;overflow:hidden}.toc-item{display:flex;align-items:baseline;gap:12px;text-align:left;background:transparent;border:0;border-bottom:1px solid #e8dfd1;border-radius:0;box-shadow:none;padding:3.2% 0;color:var(--ink);font:inherit;cursor:pointer;width:100%}.toc-num{color:var(--olive);font-weight:800;min-width:34px}.toc-name{font-weight:700;font-size:clamp(14px,1.7vw,21px);line-height:1.4}.toc-item:active{background:#f4eee3}.back-page{align-items:center;justify-content:center;text-align:center}.back-page h2{font-family:Georgia,"Noto Serif Devanagari",serif;font-size:clamp(25px,3vw,38px);color:#594535}.back-page p{color:var(--muted);font-size:clamp(13px,1.4vw,18px)}
+.reader-note{position:fixed;bottom:7px;left:0;right:0;text-align:center;font-size:10px;color:#877b6b;pointer-events:none;text-shadow:0 1px 3px #fff}
+@media(max-width:700px){.top{display:none}.stage{height:100dvh;min-height:320px;padding:0;align-items:center}#bookShell{width:100vw;height:calc(100dvh - 18px);min-height:300px}#book .page-content{padding:8% 7% 9%}.body-text{font-size:clamp(15px,4vw,19px);line-height:1.8}.chapter-title{font-size:clamp(23px,6vw,32px)}.toc-name{font-size:clamp(15px,4vw,19px)}.reader-note{font-size:9px;bottom:3px}}
+@media(orientation:landscape) and (max-width:900px){#bookShell{height:calc(100dvh - 10px);width:min(96vw,1200px)}}
+</style>
+</head><body>
+<header class="top"><h1>आठवणींच्या वाटेवर…</h1><p>एक सुंदर युरोप भ्रमंती</p></header>
+<main class="stage" id="stage"><div id="bookShell"><div id="book" aria-label="आठवणींच्या वाटेवर मराठी पुस्तक"></div></div></main>
+<div class="reader-note" id="note">पान उलटण्यासाठी हलकेच डावीकडे किंवा उजवीकडे स्वाइप करा • मोठे/लहान करण्यासाठी दोन बोटांनी झूम करा</div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+<script>
+(async()=>{
+ const [articles,meta]=await Promise.all([fetch('articles.json').then(r=>r.json()),fetch('book-index.json').then(r=>r.json())]);
+ const book=document.getElementById('book'), shell=document.getElementById('bookShell'), stage=document.getElementById('stage');
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const pageNum=n=>String(n).padStart(2,'0');
+ const pages=[];
+ const cover=document.createElement('div');cover.className='page cover-page';cover.innerHTML='<img src="pages/cover.jpg" alt="आठवणींच्या वाटेवर — पुस्तक मुखपृष्ठ">';pages.push(cover);
+ // contents page with live chapter list
+ const toc=document.createElement('div');toc.className='page';
+ toc.innerHTML='<div class="page-content"><div class="eyebrow">प्रवास • अनुभव • निसर्ग • आठवणी</div><h2 class="toc-title">अनुक्रमणिका</h2><div class="goldline"></div><div class="toc-list">'+articles.map(a=>`<button class="toc-item" type="button" data-article="${a.number}"><span class="toc-num">${pageNum(a.number)}</span><span class="toc-name">${esc(a.title)}</span></button>`).join('')+'</div><div class="page-number">— ०२ —</div></div>';
+ pages.push(toc);
+ // Split text into book pages, keeping paragraph order and editable text.
+ const MAX=780;
+ for(const a of articles){
+   let paras=[];
+   for(const raw of (a.body||[])){
+     let p=String(raw).trim(); if(!p) continue;
+     if(p.length<=MAX){paras.push(p);continue;}
+     const sentences=p.split(/(?<=[।.!?])\s+/);let part='';
+     for(const sentence of sentences){if(part && (part.length+sentence.length+1)>MAX){paras.push(part);part=sentence;}else part=(part+' '+sentence).trim();}
+     if(part)paras.push(part);
+   }
+   let groups=[],group=[],size=0;
+   for(const p of paras){if(group.length && size+p.length>MAX){groups.push(group);group=[];size=0;}group.push(p);size+=p.length;}
+   if(group.length||!groups.length)groups.push(group);
+   groups.forEach((g,i)=>{
+     const el=document.createElement('div');el.className='page';
+     const title=i===0?`<div class="eyebrow">लेख क्रमांक ${pageNum(a.number)} • ${esc(a.country||'युरोप')}</div><h2 class="chapter-title">${esc(a.title)}</h2>${a.subtitle?`<p class="subtitle">${esc(a.subtitle)}</p>`:''}<div class="goldline"></div>`:'';
+     el.innerHTML=`<div class="page-content">${title}<div class="body-text">${g.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="page-number">— ${pageNum(pages.length+1)} —</div></div>`;
+     pages.push(el);
+   });
+ }
+ const back=document.createElement('div');back.className='page';back.innerHTML='<div class="page-content back-page"><h2>आठवणींच्या वाटेवर…</h2><div class="goldline"></div><p>एक प्रवास… अनेक सुंदर आठवणी</p></div>';pages.push(back);
+ pages.forEach(p=>book.appendChild(p));
+ let flip;
+ if(window.St?.PageFlip){
+  flip=new St.PageFlip(book,{width:595,height:842,size:'stretch',minWidth:270,maxWidth:1200,minHeight:360,maxHeight:1700,showCover:true,usePortrait:true,autoSize:true,drawShadow:true,maxShadowOpacity:.22,flippingTime:520,mobileScrollSupport:false,clickEventForward:true,disableFlipByClick:false,swipeDistance:12,showPageCorners:true});
+  flip.loadFromHTML(book.querySelectorAll(".page"));
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')flip.flipNext();if(e.key==='ArrowLeft')flip.flipPrev();});
+  toc.addEventListener('click',e=>{const b=e.target.closest('[data-article]');if(!b)return;const n=Number(b.dataset.article);let index=1;for(let i=1;i<pages.length;i++){if(pages[i].querySelector('.eyebrow')?.textContent.includes('लेख क्रमांक '+pageNum(n))){index=i;break;}}flip.flip(index);});
+ }else{book.innerHTML='<p style="padding:30px">पुस्तक लोड होत आहे. कृपया इंटरनेट जोडणी तपासा.</p>';}
+ // Two-finger pinch zoom; one-finger swipes remain available for page turning.
+ let startDist=0,startScale=1,scale=1,zooming=false;
+ const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ stage.addEventListener('touchstart',e=>{if(e.touches.length===2){zooming=true;startDist=dist(e.touches);startScale=scale;e.stopPropagation();}},{capture:true,passive:false});
+ stage.addEventListener('touchmove',e=>{if(e.touches.length===2&&zooming){e.preventDefault();e.stopPropagation();scale=Math.max(1,Math.min(3,startScale*dist(e.touches)/startDist));shell.style.transform=`scale(${scale})`;stage.style.overflow=scale>1?'auto':'hidden';}},{capture:true,passive:false});
+ stage.addEventListener('touchend',e=>{if(e.touches.length<2)zooming=false;},{capture:true,passive:true});
+ // Keep tap/swipe interaction active; prevent accidental browser double-tap zoom from interfering.
+ stage.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+})();
+</script></body></html>
